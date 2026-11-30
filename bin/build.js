@@ -14,6 +14,7 @@ const ENTRY_POINTS = [
   'src/sooner-accordion.ts',
   'src/homes.ts',
   'src/rebuild-parent.ts',
+  'src/cities.ts',
 ];
 
 // Config dev serving
