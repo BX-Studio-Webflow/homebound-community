@@ -107,13 +107,22 @@
   box-sizing: border-box;
 }
 
+/* Swiper positions thumbs assuming the row starts at the left edge, so keep it
+   left-aligned. `justify-content: center` pushes an overflowing row off both
+   sides and breaks scrolling/active-thumb alignment. */
 .hb-gallery-thumbs .swiper-wrapper {
   align-items: center;
+  justify-content: flex-start;
+}
+
+/* Still centre the row when every thumb fits (Swiper adds .swiper-lock then). */
+.hb-gallery-thumbs.swiper-lock .swiper-wrapper {
   justify-content: center;
 }
 
+/* Fixed size so Swiper measures correct widths even before images have loaded. */
 .hb-gallery-thumbs .swiper-slide {
-  width: auto;
+  width: 96px;
   cursor: pointer;
   opacity: 0.45;
   transition: opacity 0.2s ease;
@@ -130,7 +139,7 @@
 .hb-gallery-thumbs .swiper-slide img {
   display: block;
   height: 64px;
-  width: auto;
+  width: 100%;
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
