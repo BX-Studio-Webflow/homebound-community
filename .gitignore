@@ -23,3 +23,7 @@ typings/
 
 # dotenv environment variables file
 .env
+
+# Air exterior render originals (large; hosted in Webflow assets, keep out of repo / jsDelivr package)
+src/example-assets/ADU/exteriors-input/**/*.jpg
+src/example-assets/Altadena/exteriors-input/craftsman-classic-cream/*.jpg
