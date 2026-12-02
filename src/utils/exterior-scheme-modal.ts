@@ -35,16 +35,8 @@ export type HousePlanSlug =
   | 'magnolia';
 
 type AltadenaHousePlanSlug = 'echo' | 'merrick' | 'chaney' | 'loma' | 'sycamore';
-type NewCommunityPlanSlug =
-  | 'glenview'
-  | 'elm'
-  | 'willow'
-  | 'vista'
-  | 'ambrose'
-  | 'alder'
-  | 'carriage-house-adu'
-  | 'two-story-adu';
-type StudioAduPlanSlug = 'studio-adu';
+type NewCommunityPlanSlug = 'glenview' | 'elm' | 'willow' | 'vista' | 'ambrose' | 'alder';
+type AduPlanSlug = 'studio-adu' | 'carriage-house-adu' | 'two-story-adu';
 
 type NewCommunityStyleKey =
   | 'spanishContemporary'
@@ -236,85 +228,77 @@ const NEW_COMMUNITY_EXTERIOR_IMAGE_URLS: Record<
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a22ef7c8157506f00af4584_Sch%205%20-%20Chateau%20Stone.webp',
     ],
   },
+};
+
+/** Studio, Carriage House, and Two-Story ADU elevations: Craftsman, Janes Cottage, Spanish; Schemes 1–5. */
+const ADU_EXTERIOR_IMAGE_SETS: Record<AduPlanSlug, ExteriorImageSet> = {
+  'studio-adu': {
+    craftsman: [
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10029c9ca454a805baece8_Sch%201%20-%20Classic%20Cream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10029eebeafc34efdf1a46_Sch%202%20-%20Soft%20Green.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10029e8110cc5bb62694fb_Sch%203%20-%20Coastal%20Navy.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10029fffe4f78530f133c3_Sch%204%20-%20Warm%20Taupe.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10029f8110cc5bb626957a_Sch%205%20-%20Natural%20Charcoal.webp',
+    ],
+    janesCottage: [
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a060fae91c849833ed_Sch%201%20-%20Warm%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a01306afc0bddaf689_Sch%202%20-%20Dusk%20Gray.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a362ad6b892c9e36b8_Sch%203%20-%20Neutral%20Stone.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a4ebeafc34efdf1cdf_Sch%204%20-%20Soft%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a433a78180fb8e9dea_Sch%205%20-%20Historic%20Gray.webp',
+    ],
+    spanish: [
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a5cdd77e9411a91593_Sch%201%20-%20Coastal%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a854dbd87ce2c51c20_Sch%202%20-%20Natural%20Gray.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a8e736e1937a1b2653_Sch%203%20-%20Garden%20Olive.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a92adf439c53a3b6b4_Sch%204%20-%20Rich%20Bronze.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a9e736e1937a1b26c5_Sch%205%20-%20Warm%20Earth%20Clay.webp',
+    ],
+  },
   'carriage-house-adu': {
-    spanishContemporary: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74481b584b9c46e5511c91_Spanish%20Color%20Scheme%201%20Sunlit%20Ivory.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74481beb481309db1a7307_Spanish%20Color%20Scheme%202%20Sandstone%20Villa.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74481bbef87edeabad2e73_Spanish%20Color%20Scheme%203%20Stone%20Garden.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74481b6edcdf3e9d8d46c2_Spanish%20Color%20Scheme%204%20Sienna%20Stone.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74481c6a82a8eed0e08ebd_Spanish%20Color%20Scheme%205%20Coastal%20Villa.png',
+    craftsman: [
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003331306afc0bddb1c8e_Sch%201%20-%20Classic%20Cream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100334157835b8e9f15e9c_Sch%202%20-%20Soft%20Green.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100335157835b8e9f15ebb_Sch%203%20-%20Coastal%20Navy.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100335ebeafc34efdf524a_Sch%204%20-%20Warm%20Taupe.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003352adf439c53a3d924_Sch%205%20-%20Natural%20Charcoal.webp',
     ],
-    transitionalRanch: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74482bc6a80142bb76cf90_Transitional%20Ranch%20Scheme%201%20White%20Oak%20Ranch.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74482a11799919800d8f1b_Transitional%20Ranch%20Scheme%202%20Midnight%20Ridge.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74482b6edcdf3e9d8d5cb6_Transitional%20Ranch%20Scheme%203%20Oakstone.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74482ad39678ec281b4461_Transitional%20Ranch%20Scheme%204%20White%20Mason.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74482b93d8443261da1b0a_Transitional%20Ranch%20Scheme%205%20%20Black%20Timber.png',
+    janesCottage: [
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003369230ffecc7576f16_Sch%201%20-%20Warm%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033830070f581be5ecc0_Sch%202%20-%20Dusk%20Gray.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100338c6de9f449240c030_Sch%203%20-%20Neutral%20Stone.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033856301f34edb32d9a_Sch%204%20-%20Soft%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003390a759c63967c9f62_Sch%205%20-%20Historic%20Gray.webp',
     ],
-    coastalColonial: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7447fc6a82a8eed0e07b4e_Coastal%20Colonial%20Color%20Scheme%201%20Saltwood.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7447fcc75a7f8c2ef9e0c3_Coastal%20Colonial%20Color%20Scheme%202%20Stone%20Harbor.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7447fc23e233e2dda5bf19_Coastal%20Colonial%20Color%20Scheme%203%20Seabreeze.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7447fcb6815eb1f05189ed_Coastal%20Colonial%20Color%20Scheme%204%20Ivory%20%26%20Onyx.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7447ffa66dd7f5c7f6a7b1_Coastal%20Colonial%20Color%20Scheme%205%20Coastal%20Stone.png',
-    ],
-    englishCottage: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74480bd16c9c5509bf96dc_English%20Cottage%20Scheme%201%20Ivory%20Meadow.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74480b72ce27915163d94a_English%20Cottage%20Scheme%202%20Abbey%20Iron.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74480bc15cbea785d01665_English%20Cottage%20Scheme%203%20Bronze%20Meadow.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74480ce7b264502743ccca_English%20Cottage%20Scheme%204%20Manor%20Brick.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74480b6b926a8c17016811_English%20Cottage%20Scheme%205%20Chateau%20Stone.png',
+    spanish: [
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033960fae91c84985bd9_Sch%201%20-%20Coastal%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033a0a7a7d96f00662be_Sch%202%20-%20Natural%20Gray.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033aebeafc34efdf53f4_Sch%203%20-%20Garden%20Olive.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033b069da15e52f363f6_Sch%204%20-%20Rich%20Bronze.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033b17f36923dacc5d1a_Sch%205%20-%20Warm%20Earth%20Clay.webp',
     ],
   },
   'two-story-adu': {
-    spanishContemporary: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448939b8f033bd6ed4a63_Spanish%20Color%20Scheme%201%20Sunlit%20Ivory.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744893c75a7f8c2efa6206_Spanish%20Color%20Scheme%202%20Sandstone%20Villa.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74489410ccae5bf6232d00_Spanish%20Color%20Scheme%203%20Stone%20Garden.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448939eac13f82c3f13e0_Spanish%20Color%20Scheme%204%20Sienna%20Stone.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744893c75a7f8c2efa620b_Spanish%20Color%20Scheme%205%20Coastal%20Villa.png',
-    ],
-    transitionalRanch: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448a172ce2791516456e6_Transitional%20Ranch%20Scheme%201%20White%20Oak%20Ranch.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448a13cfff99009c92551_Transitional%20Ranch%20Scheme%202%20Midnight%20Ridge.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448a1a39fcd4ef158ec4a_Transitional%20Ranch%20Scheme%203%20Oakstone.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448a27795e2c6a31f4b43_Transitional%20Ranch%20Scheme%204%20%20White%20Mason.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744aa9d1f5b783e659ddf5_missing%20Transitional%20Ranch%20Scheme%205%20Black%20Timber.png',
-    ],
-    coastalColonial: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74487bc75a7f8c2efa4a05_Coastal%20Colonial%20Color%20Scheme%201%20Saltwood.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74487bc83039285bdf2a72_Coastal%20Colonial%20Color%20Scheme%202%20Stone%20Harbor.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74487b204beb02432f65c7_Coastal%20Colonial%20Color%20Scheme%203%20Seabreeze.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74487b44a60aa2dd1838f8_Coastal%20Colonial%20Color%20Scheme%204%20Ivory%20%26%20Onyx.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74487b6a82a8eed0e0d222_Coastal%20Colonial%20Color%20Scheme%205%20Coastal%20Stone.png',
-    ],
-    englishCottage: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744886bef87edeabada8d7_English%20Cottage%20Scheme%201%20Ivory%20Meadow.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744886f0f1ba26b2dd2326_English%20Cottage%20Scheme%202%20Abbey%20Iron.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744886b8fb342e82bed943_English%20Cottage%20Scheme%203%20Bronze%20Meadow.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448869b8f033bd6ed2e48_English%20Cottage%20Scheme%204%20Manor%20Brick.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74488611799919800dea42_English%20Cottage%20Scheme%205%20Chateau%20Stone.png',
-    ],
-  },
-};
-
-/** Studio ADU — Altadena-style elevations; Schemes 1–3 only (4–5 not provided). */
-const STUDIO_ADU_EXTERIOR_IMAGE_URLS: Record<StudioAduPlanSlug, ExteriorImageSet> = {
-  'studio-adu': {
     craftsman: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744849c84ff4e8a34d921c_Craftsman%20Color%20Scheme%201%20Classic%20Cream.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74484910ccae5bf622dc3a_Craftsman%20Color%20Scheme%202%20Soft%20Green.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744849638fdaa6197e9142_Craftsman%20Color%20Scheme%203%20Coastal%20Navy.png',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100339f5cd2c08da6203c4_Sch%201%20-%20Classic%20Cream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033a7afbe1a2a8e4f4ca_Sch%202%20-%20Soft%20Green.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033b0a7a7d96f0066320_Sch%203%20-%20Coastal%20Navy.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033b2adf439c53a3db4d_Sch%204%20-%20Warm%20Taupe.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033cea2979204d33c582_Sch%205%20-%20Natural%20Charcoal.webp',
     ],
     janesCottage: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448522534f8c0b4c15a8b_Janes%20Cottage%20Color%20Scheme%201%20Warm%20White.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a74485372ce279151640663_Janes%20Cottage%20Color%20Scheme%202%20Dusk%20Gray.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744852565ef7b6637304e1_Janes%20Cottage%20Color%20Scheme%203%20Neutral%20Stone.png',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033f157835b8e9f161d0_Sch%201%20-%20Warm%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003406b3c65c13591658f_Sch%202%20-%20Dusk%20Gray.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10034056301f34edb32efe_Sch%203%20-%20Neutral%20Stone.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100341ccf1d94ae3929425_Sch%204%20-%20Soft%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10034160fae91c84985dae_Sch%205%20-%20Historic%20Gray.webp',
     ],
     spanish: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448628761de8cb0131cec_Spanish%20Scheme%201%20Coastal%20White.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a744862b6815eb1f051dc99_Spanish%20Scheme%202%20Natural%20Gray.png',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6a7448621674b95bdff4ffb4_Spanish%20Scheme%203%20Garden%20Olive.png',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100341e736e1937a1b5914_Sch%201%20-%20Coastal%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003435369ea2de245724e_Sch%202%20-%20Natural%20Gray.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003440a759c63967ca199_Sch%203%20-%20Garden%20Olive.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b100345ebeafc34efdf56bd_Sch%204%20-%20Rich%20Bronze.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003451306afc0bddb20fe_Sch%205%20-%20Warm%20Earth%20Clay.webp',
     ],
   },
 };
@@ -408,7 +392,7 @@ interface ExteriorImageSet {
 export const EXTERIOR_IMAGE_SETS_BY_PLAN: Record<AltadenaHousePlanSlug, ExteriorImageSet> = {
   echo: {
     craftsman: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69fa1179b6b2a0ae1e8ce5be_Eaton5_Craftsman_Sch1_ClassicCream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002aa17f36923dacc2101_Sch%201%20-%20Classic%20Cream.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69fa11798c7f61ed170d02c1_Eaton5_Craftsman_Sch2_SoftGreen.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69fa1178d4e789851d726afd_Eaton5_Craftsman_Sch3_CoastalNavy.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69fa1179e37e4c9da35dd349_Eaton5_Craftsman_Sch4_WarmTaupe.webp',
@@ -431,7 +415,7 @@ export const EXTERIOR_IMAGE_SETS_BY_PLAN: Record<AltadenaHousePlanSlug, Exterior
   },
   merrick: {
     craftsman: [
-      'https://cdn.prod.website-files.com/601ca16f9dfe00cc7bb4027c/69f3003b93c53e9b6387d557_69f1f95450b85abd3d949f4e_Eaton4_Craftsman_Sch1_ClassicCream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002af157835b8e9f13ded_Sch%201%20-%20Classic%20Cream.webp',
       'https://cdn.prod.website-files.com/601ca16f9dfe00cc7bb4027c/69f3003b93c53e9b6387d562_69f1f953252b3600fcbe4e80_Eaton4_Craftsman_Sch2_SoftGreen.webp',
       'https://cdn.prod.website-files.com/601ca16f9dfe00cc7bb4027c/69f3003a93c53e9b6387d547_69f1f954f0cccea740cd8b9f_Eaton4_Craftsman_Sch3_CoastalNavy.webp',
       'https://cdn.prod.website-files.com/601ca16f9dfe00cc7bb4027c/69f3003b93c53e9b6387d56d_69f1f955180a5af38a774901_Eaton4_Craftsman_Sch4_WarmTaupe.webp',
@@ -454,7 +438,7 @@ export const EXTERIOR_IMAGE_SETS_BY_PLAN: Record<AltadenaHousePlanSlug, Exterior
   },
   chaney: {
     craftsman: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f8a6a7a2df84652df1c2_Eaton3_Craftsman_Sch1_ClassicCream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a9928fe268dc46101b_Sch%201%20-%20Classic%20Cream.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f8a571c267c5a6d19d59_Eaton3_Craftsman_Sch2_SoftGreen.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f8a46e59091671c1452c_Eaton3_Craftsman_Sch3_CoastalNavy.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f8a5151e31161533467a_Eaton3_Craftsman_Sch4_WarmTaupe.webp',
@@ -477,7 +461,7 @@ export const EXTERIOR_IMAGE_SETS_BY_PLAN: Record<AltadenaHousePlanSlug, Exterior
   },
   loma: {
     craftsman: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f998b885bb7225449c8e_Eaton2_Craftsman_Sch1_ClassicCream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002ad157835b8e9f13d06_Sch%201%20-%20Classic%20Cream.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f998ff957cd519750e2b_Eaton2_Craftsman_Sch2_SoftGreen.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f99867d6924479cbd2bb_Eaton2_Craftsman_Sch3_CoastalNavy.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1f99816ad2a104acb7728_Eaton2_Craftsman_Sch4_WarmTaupe.webp',
@@ -500,7 +484,7 @@ export const EXTERIOR_IMAGE_SETS_BY_PLAN: Record<AltadenaHousePlanSlug, Exterior
   },
   sycamore: {
     craftsman: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1fa921c26d9ee20d7557e_Eaton1_Craftsman_Sch1_ClassicCream.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002afac2c67050c56d573_Sch%201%20-%20Classic%20Cream.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1fa9346432d98c0974cee_Eaton1_Craftsman_Sch2_SoftGreen.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1fa93d99dbd042136a8c5_Eaton1_Craftsman_Sch3_CoastalNavy.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/69f1fa9275c170937d547cda_Eaton1_Craftsman_Sch4_WarmTaupe.webp',
@@ -591,25 +575,25 @@ const buildExteriorsForPlan = (planSlug: AltadenaHousePlanSlug): ExteriorDefinit
   ];
 };
 
-/** Studio ADU reuses Altadena exterior-style slide attrs; only Schemes 1–3 are wired. */
-const buildStudioAduExteriors = (planSlug: StudioAduPlanSlug): ExteriorDefinition[] => {
-  const imageSet = STUDIO_ADU_EXTERIOR_IMAGE_URLS[planSlug];
+/** ADU exteriors reuse the Altadena exterior-style slide attributes (Craftsman, Janes Cottage, Spanish). */
+const buildAduExteriors = (planSlug: AduPlanSlug): ExteriorDefinition[] => {
+  const imageSet = ADU_EXTERIOR_IMAGE_SETS[planSlug];
 
   return [
     {
       style: 'Craftsman',
       slug: 'craftsman-style',
-      colorSchemes: toSchemes(CRAFTSMAN_NAMES.slice(0, 3), imageSet.craftsman),
+      colorSchemes: toSchemes(CRAFTSMAN_NAMES, imageSet.craftsman),
     },
     {
       style: 'Janes Cottage',
       slug: 'janes-cottage',
-      colorSchemes: toSchemes(JANES_COTTAGE_NAMES.slice(0, 3), imageSet.janesCottage),
+      colorSchemes: toSchemes(JANES_COTTAGE_NAMES, imageSet.janesCottage),
     },
     {
       style: 'Spanish Transitional',
       slug: 'spanish-transitional',
-      colorSchemes: toSchemes(SPANISH_NAMES.slice(0, 3), imageSet.spanish),
+      colorSchemes: toSchemes(SPANISH_NAMES, imageSet.spanish),
     },
   ];
 };
@@ -813,9 +797,9 @@ const EXTERIORS_BY_PLAN: Record<HousePlanSlug, ExteriorDefinition[]> = {
   vista: buildNewCommunityExteriors('vista'),
   ambrose: buildNewCommunityExteriors('ambrose'),
   alder: buildNewCommunityExteriors('alder'),
-  'studio-adu': buildStudioAduExteriors('studio-adu'),
-  'carriage-house-adu': buildNewCommunityExteriors('carriage-house-adu'),
-  'two-story-adu': buildNewCommunityExteriors('two-story-adu'),
+  'studio-adu': buildAduExteriors('studio-adu'),
+  'carriage-house-adu': buildAduExteriors('carriage-house-adu'),
+  'two-story-adu': buildAduExteriors('two-story-adu'),
   addison: buildParkPlaceExteriors('addison'),
   bandera: buildParkPlaceExteriors('bandera'),
   collin: buildParkPlaceExteriors('collin'),
@@ -851,7 +835,10 @@ const HOUSE_PLAN_SLUGS_BY_LENGTH = (Object.keys(EXTERIORS_BY_PLAN) as HousePlanS
  * and `two-story-adu-palisades`).
  */
 export function resolveHousePlanSlug(pathSegment: string): HousePlanSlug | null {
-  const canonicalSlug = pathSegment.toLowerCase().replace(/^the-/, '').replace(/---mosaic$/, '');
+  const canonicalSlug = pathSegment
+    .toLowerCase()
+    .replace(/^the-/, '')
+    .replace(/---mosaic$/, '');
 
   if (canonicalSlug in EXTERIORS_BY_PLAN) {
     return canonicalSlug as HousePlanSlug;
