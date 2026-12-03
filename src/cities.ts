@@ -1,46 +1,27 @@
 import '$styles/gallery.css';
 
 import { initCityFindHome } from '$utils/city-find-home';
+import {
+  CHANGE_EVENT,
+  type CtGalleryChangeDetail,
+  HERO_SELECTOR,
+  initCityHero,
+} from '$utils/city-hero';
 import { initComingSoonCards } from '$utils/coming-soon-cards';
 import { type GalleryConfig, GalleryController } from '$utils/gallery';
-
-/** Shared carousel state exposed by the City / Hero code embed (Webflow, City / Hero component). */
-interface CtHeroGallery {
-  /** Current hero slide: 0 = cover (Hero Image), n = n-th Hero Gallery image. */
-  slide: number;
-  /** Index into `img[dev-target="ct-gallery-thumb"]` (= slide - 1, -1 for the cover). */
-  galleryIndex: number;
-  /** Total slides, cover included. */
-  count: number;
-  /** Move the hero without re-emitting `ct-gallery:change`. */
-  go: (slide: number) => void;
-}
-
-interface CtGalleryChangeDetail {
-  slide?: number;
-  galleryIndex?: number;
-  src?: string;
-  source?: 'hero' | 'lightbox' | string;
-}
-
-declare global {
-  interface Window {
-    ctHeroGallery?: CtHeroGallery;
-  }
-}
-
-const HERO_SELECTOR = '[dev-target="ct-hero-image"]';
-/** Fired by the hero (`source: 'hero'`) and by this lightbox (`source: 'lightbox'`) on every photo change. */
-const CHANGE_EVENT = 'ct-gallery:change';
 
 /**
  * City pages: clicking the hero image opens the full-screen gallery slideshow, populated from the
  * cover photo plus the CMS thumbnails in `[dev-target="ct-gallery"]`.
  *
- * The hero carousel (Webflow embed) and this lightbox share one position: the lightbox opens on the
+ * The hero carousel (city-hero.ts) and this lightbox share one position: the lightbox opens on the
  * photo the hero is showing, and every move in the lightbox moves the hero, so closing it leaves the
  * hero, dots and thumbnail strip on the last photo viewed.
  */
+
+// Hero carousel, plural label and custom select. Runs first so `window.ctHeroGallery` and the hero's
+// `data-ct-slide` exist before the cover is captured below.
+initCityHero();
 
 /**
  * The cover photo (hero slide 0). The hero swaps its own `src` as the carousel moves, so capture it
