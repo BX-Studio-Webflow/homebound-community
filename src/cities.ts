@@ -1,5 +1,7 @@
 import '$styles/gallery.css';
 
+import { initCityFindHome } from '$utils/city-find-home';
+import { initComingSoonCards } from '$utils/coming-soon-cards';
 import { type GalleryConfig, GalleryController } from '$utils/gallery';
 
 /** Shared carousel state exposed by the City / Hero code embed (Webflow, City / Hero component). */
@@ -97,6 +99,10 @@ galleryConfigs.forEach((config) => {
   // Signal that the hero image is clickable.
   element.style.cursor = 'pointer';
 });
+
+// Find Home section (filters, pagination, map, help card) and the Coming Soon modal.
+initCityFindHome();
+initComingSoonCards();
 
 window.Webflow ||= [];
 window.Webflow.push(() => {
