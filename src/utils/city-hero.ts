@@ -404,19 +404,27 @@ function initSelect(): void {
   sync();
 }
 
-function init(): void {
+export interface CityHeroOptions {
+  /** Build the custom "I'm interested in" select (City hero only; the Community hero has none). */
+  select?: boolean;
+}
+
+function init(options: CityHeroOptions): void {
   if (window.__ctHeroInit) return;
+  // A legacy inline embed already owns the carousel; never run two.
+  if (window.ctHeroGallery) return;
   window.__ctHeroInit = true;
   initCarousel();
   initPlural();
-  initSelect();
+  if (options.select) initSelect();
 }
 
 /**
- * Boots the hero carousel, plural label and custom select. Runs synchronously when the DOM is
- * ready, so `window.ctHeroGallery` exists before anything that follows it in cities.ts.
+ * Boots the hero carousel, plural label and (optionally) the custom select. Runs synchronously
+ * when the DOM is ready, so `window.ctHeroGallery` exists before anything that follows it.
  */
-export function initCityHero(): void {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+export function initCityHero(options: CityHeroOptions = {}): void {
+  const run = (): void => init(options);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 }

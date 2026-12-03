@@ -15,6 +15,7 @@ const ENTRY_POINTS = [
   'src/homes.ts',
   'src/rebuild-parent.ts',
   'src/cities.ts',
+  'src/communities.ts',
 ];
 
 // Config dev serving
