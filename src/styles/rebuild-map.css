@@ -12,7 +12,7 @@
   fill: #ecb25f !important;
   stroke: #2a2b28 !important;
   stroke-width: 2;
-  r: 8.5;
+  r: 8.5 !important;
 }
 
 .rebuild-map__card {
@@ -71,4 +71,19 @@
 
 .rebuild-map__tooltip-subtitle:empty {
   display: none;
+}
+
+/* Moved from the /rebuild-dev page head (Dec 2026). */
+.swiper-pagination-bullet.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  background: black !important;
+}
+
+.one-sooner-accordion:last-child [dev-target='sooner-border-bottom'] {
+  border-bottom: none !important;
+}
+
+/* Inactive market tab panel; the page's global-styles embed has the same .hide rule. */
+[rb-tab-panel].hide {
+  display: none !important;
 }
