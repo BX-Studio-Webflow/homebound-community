@@ -309,7 +309,7 @@ const ADU_EXTERIOR_IMAGE_SETS: Record<AduPlanSlug, ExteriorImageSet> = {
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10029f8110cc5bb626957a_Sch%205%20-%20Natural%20Charcoal.webp',
     ],
     janesCottage: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a060fae91c849833ed_Sch%201%20-%20Warm%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b182fd155937091ddb2e26b_Sch%201%20-%20Warm%20White.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a01306afc0bddaf689_Sch%202%20-%20Dusk%20Gray.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a362ad6b892c9e36b8_Sch%203%20-%20Neutral%20Stone.webp',
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1002a4ebeafc34efdf1cdf_Sch%204%20-%20Soft%20White.webp',
@@ -339,11 +339,11 @@ const ADU_EXTERIOR_IMAGE_SETS: Record<AduPlanSlug, ExteriorImageSet> = {
       'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b1003390a759c63967c9f62_Sch%205%20-%20Historic%20Gray.webp',
     ],
     spanish: [
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033960fae91c84985bd9_Sch%201%20-%20Coastal%20White.webp',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033a0a7a7d96f00662be_Sch%202%20-%20Natural%20Gray.webp',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033aebeafc34efdf53f4_Sch%203%20-%20Garden%20Olive.webp',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033b069da15e52f363f6_Sch%204%20-%20Rich%20Bronze.webp',
-      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b10033b17f36923dacc5d1a_Sch%205%20-%20Warm%20Earth%20Clay.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b182fd2913e34ce3accad5f_Sch%201%20-%20Coastal%20White.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b182fd2da42f46c59c88704_Sch%202%20-%20Natural%20Gray.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b182fd3b7b4b37b2db6b2dd_Sch%203%20-%20Garden%20Olive.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b182fd4b64e7b7c944d5154_Sch%204%20-%20Rich%20Bronze.webp',
+      'https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/6b182fd4b2fdbb76402092d6_Sch%205%20-%20Warm%20Earth%20Clay.webp',
     ],
   },
   'two-story-adu': {
