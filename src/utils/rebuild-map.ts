@@ -69,6 +69,7 @@ export class RebuildMapController {
   private readonly MIN_ZOOM = 1;
   private readonly MAX_ZOOM = 8;
   private readonly DISABLE_ZOOM_WITH_MOUSE_SCROLL = true;
+  private readonly ANCHOR_SCROLL_OFFSET = 90;
 
   private originalViewBox: ViewBox = { x: 0, y: 0, w: 582.03, h: 399.02 };
   private vb: ViewBox = { ...this.originalViewBox };
@@ -236,7 +237,9 @@ export class RebuildMapController {
       if (point.url.startsWith('#')) {
         const target = document.getElementById(point.url.slice(1));
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
+          const top =
+            target.getBoundingClientRect().top + window.scrollY - this.ANCHOR_SCROLL_OFFSET;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           window.history.replaceState(null, '', point.url);
         } else {
           window.location.hash = point.url;
