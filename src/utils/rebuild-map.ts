@@ -10,7 +10,7 @@ type MapPoint = {
   label: string;
   x: number;
   y: number;
-  /** Same-tab destination. Absolute (`https://…`) or root-relative (`/rebuild-markets/…`). */
+  /** Same-tab destination: in-page `#anchor`, absolute (`https://…`), or root-relative (`/…`). */
   url?: string;
 };
 
@@ -34,14 +34,14 @@ const MAP_POINTS: MapPoint[] = [
     label: 'Eaton Fire - Altadena, CA',
     x: 54.67,
     y: 225.59,
-    url: '/rebuild-markets/altadena-ca',
+    url: '#altadena',
   },
   {
     id: 'palisades-fire',
     label: 'Palisades Fire - Pacific Palisades, CA',
     x: 38.96,
     y: 236.7,
-    url: '/rebuild-markets/palisades-ca',
+    url: '#palisades',
   },
   { id: 'marshall-fire', label: 'Marshall Fire - Boulder County, CO', x: 197.87, y: 188.96 },
   {
@@ -229,10 +229,20 @@ export class RebuildMapController {
     });
   }
 
-  /** Opens `url` in this tab when the point has one. Otherwise highlights it. */
+  /** Navigates to `url` (or scrolls to `#anchor`) when the point has one. Otherwise highlights it. */
   private activatePoint(pointId: string, scrollToCard = false): void {
     const point = MAP_POINTS.find((entry) => entry.id === pointId);
     if (point?.url) {
+      if (point.url.startsWith('#')) {
+        const target = document.getElementById(point.url.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          window.history.replaceState(null, '', point.url);
+        } else {
+          window.location.hash = point.url;
+        }
+        return;
+      }
       window.location.assign(point.url);
       return;
     }
