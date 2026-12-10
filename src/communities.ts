@@ -17,7 +17,7 @@ import { lotMapConfigFromLocation, LotMapController } from '$utils/lot-map';
  * The Swiper carousels (Explore, Available Homes, Amenities) stay in Webflow page code.
  */
 
-// Hero carousel + plural label (no custom select on the Community hero). Runs first so
+// Hero carousel + plural label. Runs first so
 // `window.ctHeroGallery` exists before the lightbox captures the cover.
 initCityHero();
 const startLightbox = initHeroLightbox();

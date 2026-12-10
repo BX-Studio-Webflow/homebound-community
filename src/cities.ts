@@ -10,9 +10,9 @@ import { initHeroLightbox } from '$utils/hero-lightbox';
  * Find Home section (filters, pagination, map, help card) and the Coming Soon modal.
  */
 
-// Hero carousel, plural label and custom select. Runs first so `window.ctHeroGallery` and the
+// Hero carousel and plural label. Runs first so `window.ctHeroGallery` and the
 // hero's `data-ct-slide` exist before the lightbox captures the cover.
-initCityHero({ select: true });
+initCityHero();
 const startLightbox = initHeroLightbox();
 
 initCityFindHome();

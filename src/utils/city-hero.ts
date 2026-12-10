@@ -1,10 +1,9 @@
 /**
  * City / Hero V2: photo carousel + thumbnail strip with progress dots (Figma 4247:6558), agent row
- * fallback, "Floor plan(s)" plural, and the custom "I'm interested in" select (Figma 4113:2663).
- * Ported from the Webflow "City / Hero" code embed.
+ * fallback and "Floor plan(s)" plural. Ported from the Webflow "City / Hero" code embed.
  *
  * Native state classes: `ct_gallery-item is-active`, `ct_hero-ctrl is-disabled`, `ct_hero-dot is-active`,
- * `ct_hero-agent is-hidden`, `ct_select-*` (registered in the City / Find Home style holder).
+ * `ct_hero-agent is-hidden`.
  *
  * Shared state with the full-screen gallery (cities.ts): {@link CtHeroGallery} on `window.ctHeroGallery`
  * plus the document event `ct-gallery:change` ({@link CtGalleryChangeDetail}). The hero image carries
@@ -275,156 +274,20 @@ function initPlural(): void {
   });
 }
 
-/* ─── "I'm interested in…" custom select (Figma Select Menu 4131:3282) ──── */
-
-const CARET =
-  '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg>';
-const CHECK =
-  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3 6.5 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-/** Custom menu at every breakpoint (per design review). The native `<select>` stays in the form for submission. */
-function initSelect(): void {
-  const TAG = '[ct-select]';
-  const select = document.querySelector<HTMLSelectElement>('.ct_page select.ct_hero-select');
-  if (!select) {
-    console.error(TAG, 'hero select (.ct_hero-select) not found');
-    return;
-  }
-  const d = (tag: string, cls: string): HTMLElement => {
-    const n = document.createElement(tag);
-    n.className = cls;
-    return n;
-  };
-
-  const wrap = d('div', 'ct_select');
-  const trigger = d('div', 'ct_select-trigger');
-  const valueEl = d('div', 'ct_select-value');
-  const caret = d('div', 'ct_select-caret');
-  const menu = d('div', 'ct_select-menu');
-  const opts: HTMLElement[] = [];
-  let active = -1;
-
-  function sync(): void {
-    const o = select!.options[select!.selectedIndex];
-    const empty = !o || !o.value;
-    valueEl.textContent = o ? o.text : '';
-    valueEl.classList.toggle('is-placeholder', empty);
-    opts.forEach((row) => {
-      const on = row.dataset.value === select!.value && !empty;
-      row.classList.toggle('is-selected', on);
-      row.setAttribute('aria-selected', on ? 'true' : 'false');
-      const check = row.querySelector('.ct_select-check');
-      if (check) check.innerHTML = on ? CHECK : '';
-    });
-  }
-  function focusOpt(i: number): void {
-    active = Math.max(0, Math.min(opts.length - 1, i));
-    opts[active]?.focus();
-  }
-  function setOpen(on: boolean): void {
-    menu.classList.toggle('is-open', on);
-    trigger.classList.toggle('is-open', on);
-    caret.classList.toggle('is-open', on);
-    trigger.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (on) {
-      active = Math.max(
-        0,
-        opts.findIndex((r) => r.classList.contains('is-selected'))
-      );
-      focusOpt(active);
-    }
-  }
-  function choose(row: HTMLElement): void {
-    select!.value = row.dataset.value ?? '';
-    select!.dispatchEvent(new Event('change', { bubbles: true }));
-    sync();
-    setOpen(false);
-    trigger.focus();
-  }
-
-  select.parentNode?.insertBefore(wrap, select);
-  wrap.appendChild(select);
-  select.classList.add('ct_select-native');
-  select.setAttribute('tabindex', '-1');
-  select.setAttribute('aria-hidden', 'true');
-  trigger.setAttribute('role', 'combobox');
-  trigger.setAttribute('tabindex', '0');
-  trigger.setAttribute('aria-haspopup', 'listbox');
-  trigger.setAttribute('aria-expanded', 'false');
-  trigger.setAttribute('aria-label', select.getAttribute('aria-label') ?? 'I’m interested in');
-  caret.innerHTML = CARET;
-  trigger.appendChild(valueEl);
-  trigger.appendChild(caret);
-  menu.setAttribute('role', 'listbox');
-  Array.from(select.options).forEach((o) => {
-    if (!o.value) return;
-    const row = d('div', 'ct_select-opt');
-    row.dataset.value = o.value;
-    row.setAttribute('role', 'option');
-    row.setAttribute('tabindex', '-1');
-    const l = d('div', 'ct_select-opt-label');
-    l.textContent = o.text;
-    row.appendChild(l);
-    row.appendChild(d('div', 'ct_select-check'));
-    row.addEventListener('click', () => choose(row));
-    menu.appendChild(row);
-    opts.push(row);
-  });
-  wrap.appendChild(trigger);
-  wrap.appendChild(menu);
-  trigger.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
-  trigger.addEventListener('keydown', (e) => {
-    if (isActivation(e) || e.key === 'ArrowDown') {
-      e.preventDefault();
-      setOpen(true);
-    }
-  });
-  menu.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      focusOpt(active + 1);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      focusOpt(active - 1);
-    } else if (isActivation(e)) {
-      e.preventDefault();
-      if (opts[active]) choose(opts[active]);
-    } else if (e.key === 'Escape' || e.key === 'Tab') {
-      setOpen(false);
-      if (e.key === 'Escape') trigger.focus();
-    }
-  });
-  select.addEventListener('change', sync);
-  document.addEventListener('click', (e) => {
-    if (!wrap.contains(e.target as Node) && menu.classList.contains('is-open')) setOpen(false);
-  });
-  select.form?.addEventListener('reset', () => {
-    setTimeout(sync, 0);
-  });
-  sync();
-}
-
-export interface CityHeroOptions {
-  /** Build the custom "I'm interested in" select (City hero only; the Community hero has none). */
-  select?: boolean;
-}
-
-function init(options: CityHeroOptions): void {
+function init(): void {
   if (window.__ctHeroInit) return;
   // A legacy inline embed already owns the carousel; never run two.
   if (window.ctHeroGallery) return;
   window.__ctHeroInit = true;
   initCarousel();
   initPlural();
-  if (options.select) initSelect();
 }
 
 /**
- * Boots the hero carousel, plural label and (optionally) the custom select. Runs synchronously
- * when the DOM is ready, so `window.ctHeroGallery` exists before anything that follows it.
+ * Boots the hero carousel and plural label. Runs synchronously when the DOM is ready, so
+ * `window.ctHeroGallery` exists before anything that follows it.
  */
-export function initCityHero(options: CityHeroOptions = {}): void {
-  const run = (): void => init(options);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
+export function initCityHero(): void {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 }
