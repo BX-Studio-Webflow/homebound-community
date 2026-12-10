@@ -78,7 +78,7 @@ const DEFAULT_FILTERS: FilterSet = {
     field: 'status',
     options: [
       ['Move in Ready', 'moveinready'],
-      ['Personalization', 'personalizationavailable'],
+      ['Personalization Available', 'personalizationavailable'],
       ['Under Construction', 'underconstruction'],
       ['Sold', 'sold'],
     ],
@@ -208,7 +208,7 @@ const DALLAS_CITIES = ['Celina', 'Dallas', 'Flower Mound', 'Prosper'];
 
 const STATUS_LABELS: Record<string, string> = {
   moveinready: 'Move in Ready',
-  personalizationavailable: 'Personalization',
+  personalizationavailable: 'Personalization Available',
   underconstruction: 'Under Construction',
   sold: 'Sold',
 };
