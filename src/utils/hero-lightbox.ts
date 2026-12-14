@@ -55,9 +55,13 @@ export function initHeroLightbox(): (() => void) | null {
   hero.style.cursor = 'pointer';
 
   const cover = captureCover();
-  /** Lightbox index ↔ hero slide. With the cover as item 0 they're equal; without it, item 0 is gallery image 0 (slide 1). */
-  const toLightboxIndex = (slide: number): number => (cover ? slide : Math.max(0, slide - 1));
-  const toHeroSlide = (index: number): number => (cover ? index : index + 1);
+  const videoOffset = (): number => (window.ctHeroGallery?.hasVideo ? 1 : 0);
+  /** Lightbox index ↔ hero slide. Accounts for an optional video at slide 0. */
+  const toLightboxIndex = (slide: number): number => {
+    const photoSlide = Math.max(0, slide - videoOffset());
+    return cover ? photoSlide : Math.max(0, photoSlide - 1);
+  };
+  const toHeroSlide = (index: number): number => (cover ? index : index + 1) + videoOffset();
 
   const galleryConfigs: GalleryConfig[] = [
     {

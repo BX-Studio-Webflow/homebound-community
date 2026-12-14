@@ -13,14 +13,23 @@
 
 /** Shared carousel state exposed on `window.ctHeroGallery`. */
 export interface CtHeroGallery {
-  /** Current hero slide: 0 = cover (Hero Image), n = n-th Hero Gallery image. */
+  /** Current hero slide: 0 = cover (or video when hasVideo is true), then Hero Gallery images. */
   slide: number;
-  /** Index into `img[dev-target="ct-gallery-thumb"]` (= slide - 1, -1 for the cover). */
+  /** Index into `img[dev-target="ct-gallery-thumb"]`. */
   galleryIndex: number;
-  /** Total slides, cover included. */
+  /** Total slides, cover (and optional video) included. */
   count: number;
+  /** True when slide 0 is an injected hero video. */
+  hasVideo?: boolean;
   /** Move the hero without re-emitting `ct-gallery:change`. */
   go: (slide: number) => void;
+}
+
+export interface HeroVideoSlideConfig {
+  enabled: boolean;
+  pathname: string;
+  videoUrl: string;
+  title: string;
 }
 
 export interface CtGalleryChangeDetail {
@@ -58,9 +67,34 @@ const onKey =
 interface Slide {
   src: string;
   alt: string;
+  videoUrl?: string;
 }
 
-function initCarousel(): void {
+function createHeroVideo(hero: HTMLImageElement, config: HeroVideoSlideConfig): HTMLVideoElement | null {
+  const parent = hero.parentElement;
+  if (!parent) return null;
+  if (getComputedStyle(parent).position === 'static') {
+    parent.style.position = 'relative';
+  }
+  const video = document.createElement('video');
+  video.className = 'ct_hero-video';
+  video.muted = true;
+  video.playsInline = true;
+  video.loop = true;
+  video.autoplay = true;
+  video.setAttribute('aria-label', config.title);
+  video.style.cssText =
+    'position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1;';
+
+  const source = document.createElement('source');
+  source.src = config.videoUrl;
+  source.type = 'video/mp4';
+  video.append(source);
+  parent.append(video);
+  return video;
+}
+
+function initCarousel(videoConfigs?: HeroVideoSlideConfig[]): void {
   const TAG = '[ct-hero]';
   const page = document.querySelector<HTMLElement>('.ct_page');
   if (!page || getComputedStyle(page).display === 'none') return;
@@ -92,8 +126,17 @@ function initCarousel(): void {
   if (!dotsEl) console.error(TAG, 'progress dots (.ct_hero-dots) not found');
   const items = Array.from(page.querySelectorAll<HTMLElement>('.ct_gallery-item'));
 
-  // slide 0 = Hero Image, then each Hero Gallery image
+  const videoConfig = videoConfigs?.find(
+    ({ enabled, pathname }) => enabled && pathname === window.location.pathname
+  );
+  const videoEl = videoConfig ? createHeroVideo(hero, videoConfig) : null;
+  const videoOffset = videoEl ? 1 : 0;
+
+  // slide 0 = optional Hero Video, then Hero Image, then each Hero Gallery image
   const slides: Slide[] = [];
+  if (videoConfig && videoEl) {
+    slides.push({ src: '', alt: videoConfig.title, videoUrl: videoConfig.videoUrl });
+  }
   if (hero.getAttribute('src'))
     slides.push({ src: hero.currentSrc || hero.src, alt: hero.getAttribute('alt') ?? '' });
   const itemSlide = items.map((item) => {
@@ -130,8 +173,9 @@ function initCarousel(): void {
   // api.go(slide) / dispatches "ct-gallery:change" with source "lightbox" when the user moves in it.
   const api: CtHeroGallery = {
     slide: 0,
-    galleryIndex: -1,
+    galleryIndex: -1 - videoOffset,
     count: slides.length,
+    hasVideo: Boolean(videoEl),
     go: (slide) => show(slide, 'external'),
   };
   window.ctHeroGallery = api;
@@ -142,14 +186,14 @@ function initCarousel(): void {
       typeof d.slide === 'number'
         ? d.slide
         : typeof d.galleryIndex === 'number'
-          ? d.galleryIndex + 1
+          ? d.galleryIndex + 1 + videoOffset
           : null;
     if (target !== null && target !== current) show(target, 'external');
   });
 
   function preload(n: number): void {
     const s = slides[n];
-    if (s && !cache[s.src]) {
+    if (s && s.src && !cache[s.src]) {
       cache[s.src] = new Image();
       cache[s.src].src = s.src;
     }
@@ -166,10 +210,19 @@ function initCarousel(): void {
   function show(n: number, source?: 'hero' | 'external'): void {
     current = Math.max(0, Math.min(slides.length - 1, n));
     const s = slides[current];
-    hero!.removeAttribute('srcset');
-    hero!.removeAttribute('sizes');
-    hero!.src = s.src;
-    hero!.alt = s.alt;
+    if (s.videoUrl && videoEl) {
+      videoEl.style.display = 'block';
+      void videoEl.play().catch(() => undefined);
+    } else {
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.style.display = 'none';
+      }
+      hero!.removeAttribute('srcset');
+      hero!.removeAttribute('sizes');
+      hero!.src = s.src;
+      hero!.alt = s.alt;
+    }
     let activeItem: HTMLElement | undefined;
     items.forEach((item, k) => {
       const on = itemSlide[k] === current;
@@ -183,14 +236,15 @@ function initCarousel(): void {
       d.classList.toggle('is-active', ds + k === current);
       d.dataset.ctSlide = String(ds + k);
     });
+    const galleryIndex = current - 1 - videoOffset;
     hero!.setAttribute('data-ct-slide', String(current));
-    hero!.setAttribute('data-ct-gallery-index', String(current - 1));
+    hero!.setAttribute('data-ct-gallery-index', String(galleryIndex));
     api.slide = current;
-    api.galleryIndex = current - 1;
+    api.galleryIndex = galleryIndex;
     if (source !== 'external') {
       const detail: CtGalleryChangeDetail = {
         slide: current,
-        galleryIndex: current - 1,
+        galleryIndex,
         src: s.src,
         source: source ?? 'hero',
       };
@@ -274,12 +328,12 @@ function initPlural(): void {
   });
 }
 
-function init(): void {
+function init(videoConfigs?: HeroVideoSlideConfig[]): void {
   if (window.__ctHeroInit) return;
   // A legacy inline embed already owns the carousel; never run two.
   if (window.ctHeroGallery) return;
   window.__ctHeroInit = true;
-  initCarousel();
+  initCarousel(videoConfigs);
   initPlural();
 }
 
@@ -287,7 +341,8 @@ function init(): void {
  * Boots the hero carousel and plural label. Runs synchronously when the DOM is ready, so
  * `window.ctHeroGallery` exists before anything that follows it.
  */
-export function initCityHero(): void {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+export function initCityHero(videoConfigs?: HeroVideoSlideConfig[]): void {
+  const run = () => init(videoConfigs);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 }
